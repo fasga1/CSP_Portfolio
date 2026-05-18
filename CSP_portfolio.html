@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио педагога | Еремин Потап</title>
+    <style>
+        /* --- НАСТРОЙКИ И ПЕРЕМЕННЫЕ --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #111111;
+            --text-secondary: #555555;
+            --accent: #000000;
+            --grid-color: rgba(0, 0, 0, 0.03);
+            --card-bg: #fafafa;
+            --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* --- ТИПОГРАФИКА --- */
+        h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; color: var(--text-main); }
+        
+        h1 { 
+            font-size: clamp(2.5rem, 5vw, 4.5rem); 
+            line-height: 1.1; 
+            margin-bottom: 25px; 
+        }
+        
+        h2 { 
+            font-size: clamp(2rem, 4vw, 3rem); 
+            margin-bottom: 50px; 
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+        }
+
+        p { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 20px; max-width: 700px; }
+
+        /* --- АНИМАЦИИ --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- HEADER / HERO --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center; /* Центрирование по вертикали */
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr; /* Текст шире, фото уже */
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #f0f0f0;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Стили для фото */
+        .hero-photo-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 4/5; /* Пропорции фото */
+            overflow: hidden;
+            border-radius: 20px; /* Скругление углов */
+            box-shadow: 20px 20px 0px rgba(0,0,0,0.05); /* Декоративная тень */
+        }
+
+        .hero-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%); /* Черно-белый фильтр */
+            transition: var(--transition);
+        }
+
+        .hero-photo-wrapper:hover img {
+            filter: grayscale(0%); /* При наведении фото становится цветным */
+            transform: scale(1.03);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.5;
+            font-size: 0.8rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* --- SECTIONS --- */
+        section { padding: 120px 10%; }
+
+        /* --- ABOUT & SKILLS --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .skills-container {
+            background: #fff;
+            padding: 30px;
+            border: 1px solid #eee;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            padding: 6px 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* --- CASES --- */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .case-card {
+            background: var(--card-bg);
+            padding: 50px 40px;
+            border: 1px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .case-card:hover {
+            background: #fff;
+            border-color: #eee;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+            transform: translateY(-5px);
+        }
+
+        .case-number {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #f0f0f0;
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            z-index: 0;
+            transition: var(--transition);
+        }
+
+        .case-card:hover .case-number { color: #e0e0e0; transform: scale(1.1); }
+
+        .case-content { position: relative; z-index: 1; margin-top: auto; }
+        
+        .case-title { font-size: 1.5rem; margin-bottom: 15px; font-weight: 700; }
+        
+        .case-desc { font-size: 1rem; color: #666; margin-bottom: 30px; line-height: 1.5; }
+
+        .case-link {
+            display: inline-flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+        }
+        
+        .case-link:hover { padding-right: 10px; opacity: 0.8; }
+
+        /* --- REFLECTION --- */
+        .reflection-section {
+            background: #111;
+            color: #fff;
+        }
+        
+        .reflection-section h2 { color: #fff; }
+        .reflection-section h2::after { background: #fff; }
+        .reflection-section p { color: #aaa; }
+
+        .quote-box {
+            border-left: 2px solid #444;
+            padding-left: 40px;
+            margin-top: 40px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 80px 10%;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            margin-left: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .footer-links a:hover::after { width: 100%; }
+
+        /* --- MOBILE ADAPTIVE --- */
+        @media (max-width: 900px) {
+            .hero-container {
+                grid-template-columns: 1fr; /* На планшетах и телефонах в одну колонку */
+                text-align: center;
+                gap: 40px;
+            }
+            
+            .hero-photo-wrapper {
+                margin: 0 auto;
+                max-width: 300px;
+            }
+
+            .hero-tag { margin: 0 auto 20px auto; }
+            p { margin: 0 auto 20px auto; }
+
+            header, section { padding: 80px 5%; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            h1 { font-size: 2.5rem; }
+            .case-card { padding: 30px; }
+            footer { flex-direction: column; text-align: center; }
+            .footer-links a { margin: 0 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="hero-container">
+            <div class="hero-text fade-in">
+                <span class="hero-tag">Педагогический дизайн & IT</span>
+                <h1>Еремин Потап<br>Андреевич</h1>
+                <p>
+                    Внедрение цифровых инструментов и ИИ в программы дополнительного образования.
+                </p>
+            </div>
+            
+            <div class="hero-photo-wrapper fade-in">
+                <!-- ВАЖНО: Замени 'photo.jpg' на имя твоего файла с фото -->
+                <img src="photo.jpg" alt="Еремин Потап Андреевич">
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Листайте вниз</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- ABOUT & SKILLS -->
+    <section id="about">
+        <div class="about-grid">
+            <div class="fade-in">
+                <h2>Обо мне</h2>
+                <p>
+                    Педагог и разработчик IT-курсов. 
+                    Специализируюсь на обучении взрослых и подростков программированию, 
+                    работе с чат-ботами и интеграции искусственного интеллекта в образовательный процесс.
+                </p>
+                <p>
+                    Моя миссия - делать сложные технологии понятными и доступными для новичков через практические задания и геймификацию.
+                </p>
+            </div>
+            <div class="skills-container fade-in">
+                <h3>Digital Skillset</h3>
+                <div class="skills-list">
+                    <span class="skill-tag">Педагогический дизайн</span>
+                    <span class="skill-tag">Python & PyCharm</span>
+                    <span class="skill-tag">Telegram Bot API</span>
+                    <span class="skill-tag">LLM Integration</span>
+                    <span class="skill-tag">Prompt Engineering</span>
+                    <span class="skill-tag">Miro & Figma</span>
+                    <span class="skill-tag">Геймификация</span>
+                    <span class="skill-tag">Git / GitHub</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASES -->
+    <section id="cases">
+        <h2 class="fade-in">Проекты и кейсы</h2>
+        <div class="cases-grid">
+            
+            <!-- CASE 1 -->
+            <article class="case-card fade-in">
+                <span class="case-number">01</span>
+                <div class="case-content">
+                    <div class="case-title">Курс «Умный Telegram-бот»</div>
+                    <div class="case-desc">
+                        <strong>Задача:</strong> Программа для новичков (20–60 лет) по созданию бота на Python с ИИ.<br><br>
+                        <strong>Решение:</strong> Декомпозиция на 8 модулей. От установки IDE до системных промптов. Баланс теории и практики 30/70.<br><br>
+                        <strong>Результат:</strong> Готовая программа на 32 ак.ч. Студенты создают рабочего бота, отвечающего через нейросеть.
+                    </div>
+                    <a href="https://disk.yandex.ru/d/3kq7O6-aj8nNVQ" class="case-link" target="_blank">Смотреть программу →</a>
+                </div>
+            </article>
+
+            <!-- CASE 2 -->
+            <article class="case-card fade-in">
+                <span class="case-number">02</span>
+                <div class="case-content">
+                    <div class="case-title">Практикум «API и ИИ»</div>
+                    <div class="case-desc">
+                        <strong>Задача:</strong> Научить работать с внешними API и JSON.<br><br>
+                        <strong>Решение:</strong> Пошаговое задание с видео-поддержкой, шаблоном кода и чек-листом отладки.<br><br>
+                        <strong>Результат:</strong> 90% успешных сдач с первой попытки. Снижение нагрузки на техподдержку курса.
+                    </div>
+                    <a href="https://disk.yandex.ru/d/0Tla5XsJeqbkPw" class="case-link" target="_blank">Смотреть методику →</a>
+                </div>
+            </article>
+
+            <!-- CASE 3 -->
+            <article class="case-card fade-in">
+                <span class="case-number">03</span>
+                <div class="case-content">
+                    <div class="case-title">Игра «BotCraft»</div>
+                    <div class="case-desc">
+                        <strong>Задача:</strong> Отработка навыков командной работы и архитектуры проекта.<br><br>
+                        <strong>Решение:</strong> Концепт кооперативной игры на 45 минут. Сборка бота из разрозненных модулей в условиях квеста.<br><br>
+                        <strong>Результат:</strong> Готовый сценарий для финального занятия, повышающий вовлеченность группы.
+                    </div>
+                    <a href="https://disk.yandex.ru/d/EMP-EjWHqkiKjA" class="case-link" target="_blank">Смотреть концепцию →</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section id="reflection" class="reflection-section">
+        <div class="fade-in">
+            <h2>Рефлексия</h2>
+            <div class="quote-box">
+                <p>
+                    «Главный инсайт обучения: даже в самом техническом курсе, человеческая поддержка важнее идеального кода. Чек-листы, шаблоны и понятные критерии снижают тревожность обучающихся и позволяют им сосредоточиться на творчестве, а не на борьбе с инструментами».
+                </p>
+                <p style="margin-top: 20px;">
+                    <strong>Планы развития:</strong> Делать больше интересных, понятных и насыщенных программ для аудитории разного возраста!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div style="font-weight: 700;">© 2026 Еремин Потап</div>
+        <div class="footer-links">
+            <a href="https://t.me/pa_eremin" target="_blank">Telegram</a>
+            <a href="mailto:EreminPA23@st.ithub.ru">Email</a>
+            <a href="https://github.com/fasga1" target="_blank">GitHub</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
